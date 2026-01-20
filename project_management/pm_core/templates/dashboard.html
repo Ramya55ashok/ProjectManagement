@@ -1,0 +1,28 @@
+<h1>Dashboard</h1>
+
+<h2>Projects</h2>
+<ul>
+{% for project in projects %}
+    <li>{{ project.name }}: {{ project.description }}</li>
+{% empty %}
+    <li>No projects</li>
+{% endfor %}
+</ul>
+
+<h2>Tasks</h2>
+<ul>
+{% for task in tasks %}
+    <li>{{ task.title }} - {{ task.status }} (Project: {{ task.project.name }})</li>
+{% empty %}
+    <li>No tasks</li>
+{% endfor %}
+</ul>
+
+<h2>Comments</h2>
+<ul>
+{% for comment in comments %}
+    <li>{{ comment.content }} (Task: {{ comment.task.title }})</li>
+{% empty %}
+    <li>No comments</li>
+{% endfor %}
+</ul>

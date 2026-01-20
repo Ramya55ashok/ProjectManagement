@@ -1,0 +1,8 @@
+<h1>Comments</h1>
+<ul>
+{% for comment in comments %}
+    <li>{{ comment.content }} (Task: {{ comment.task.title }})</li>
+{% empty %}
+    <li>No comments</li>
+{% endfor %}
+</ul>
